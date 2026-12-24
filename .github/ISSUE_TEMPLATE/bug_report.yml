@@ -1,0 +1,50 @@
+name: Bug report
+description: Report a reproducible ReproPack problem
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the expected and actual behavior.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ReproPack version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Node.js version, and shell.
+      placeholder: Windows 11, Node.js 22, PowerShell
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Use a minimal synthetic fixture when possible.
+      placeholder: |
+        1. Run ...
+        2. Inspect ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: receipt
+    attributes:
+      label: Runnable receipt or logs
+      description: After reviewing it for private code and credentials, drag a .repropack here or paste a short redacted error. Do not include secrets.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I reviewed all attached material for credentials and private content.
+          required: true
