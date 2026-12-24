@@ -1,7 +1,7 @@
 # ReproPack
 
 [![CI](https://github.com/Clair-nxl/repropack/actions/workflows/ci.yml/badge.svg)](https://github.com/Clair-nxl/repropack/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/%40clair-nxl%2Frepropack)](https://www.npmjs.com/package/@clair-nxl/repropack)
+[![GitHub Packages](https://img.shields.io/badge/registry-GitHub%20Packages-2b7bb9?logo=github)](https://github.com/users/Clair-nxl/packages/npm/repropack)
 [![Node.js ≥20](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![MIT license](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -29,21 +29,33 @@ A log says what you saw. A ReproPack lets someone else run it.
 
 ## Quickstart
 
+安装走 GitHub Packages（公共包，但 GitHub 的 npm registry 要求携带令牌读取，令牌只需 `read:packages` 权限）：
+
 ```bash
+# 1) 任意目录写一份 .npmrc（${NODE_AUTH_TOKEN} 由环境变量提供，不要写死令牌）
+cat > ~/.npmrc <<'NPMRC'
+@clair-nxl:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+NPMRC
+
+# 2) 设置令牌（GitHub → Settings → Developer settings → Personal access tokens）
+export NODE_AUTH_TOKEN=ghp_你的令牌
+
+# 3) 安装
 npm install --global @clair-nxl/repropack
 
-# Or install this checkout:
+# 或者直接从仓库装，不需要任何令牌：
 git clone https://github.com/Clair-nxl/repropack.git
 cd repropack
 npm install -g .
 
-# Inside any Git repository whose HEAD exists:
+# 在任意有 HEAD 提交的 Git 仓库里：
 repropack record --output bug.repropack -- npm test
 
-# Inspect without executing anything:
+# 只检查、不执行任何东西：
 repropack inspect bug.repropack
 
-# Replay in a temporary clean checkout:
+# 在临时干净检出里回放：
 repropack verify bug.repropack
 ```
 

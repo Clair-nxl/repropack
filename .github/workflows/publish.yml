@@ -1,0 +1,49 @@
+name: publish
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  github-packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: "@clair-nxl"
+
+      - run: npm run check
+
+      - run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # 发布后用独立目录真实安装一次，确认包能从 registry 取回并正常运行
+      - name: verify install from GitHub Packages
+        run: |
+          set -euo pipefail
+          VERSION="$(node -p "require('./package.json').version")"
+          rm -rf /tmp/verify && mkdir -p /tmp/verify && cd /tmp/verify
+          cat > .npmrc <<'NPMRC'
+          registry=https://npm.pkg.github.com
+          @clair-nxl:registry=https://npm.pkg.github.com
+          //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+          NPMRC
+          npm init -y >/dev/null
+          npm install "@clair-nxl/repropack@${VERSION}"
+          npx repropack --version
+          npx repropack --help >/dev/null
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # npmjs.org 通道暂未启用：发布需要本机通行密钥（WebAuthn）二次验证，
+  # 在 CI 中改用 npm Trusted Publishing 或带 bypass 2FA 的 Granular Token 后再打开。
