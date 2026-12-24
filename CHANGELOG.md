@@ -11,5 +11,6 @@ Initial public MVP.
 - Reject supported credential patterns before execution/artifact writes, skip sensitive files and symbolic links, and validate replay paths.
 - Bound archive inspection and Deflate decompression, resolve Windows commands through `PATH`/`PATHEXT`, and cover common registry/CI credential configurations.
 - Include the self-contained demo, cross-platform CI, MIT license, contributor guide, format specification, and 30-day launch plan.
+- Ship through GitHub Packages: releasing publishes `@clair-nxl/repropack` and re-installs it from the registry in CI before the job passes.
 
 Verification is not a security sandbox, and checksums establish archive integrity rather than authorship.
