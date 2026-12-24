@@ -49,6 +49,9 @@ git clone https://github.com/Clair-nxl/repropack.git
 cd repropack
 npm install -g .
 
+# 不想安装？直接用 GitHub 源码运行（免令牌）：
+npx github:Clair-nxl/repropack --help
+
 # 在任意有 HEAD 提交的 Git 仓库里：
 repropack record --output bug.repropack -- npm test
 
