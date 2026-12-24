@@ -37,6 +37,15 @@ test('record, inspect and clean-room verify reproduce a patched run', async (t) 
   assert.deepEqual(report.environment.drift, []);
 });
 
+test('record normalizes repository and working-directory paths', async (t) => {
+  const root = await fixture(t);
+  const alternate = process.platform === 'win32' ? root.replace(/^([A-Za-z]):/, (_, drive) => `${drive.toLowerCase()}:`) : path.join(root, '.');
+  const output = path.join(root, 'normalized.repropack');
+  const { manifest } = await recordPack({ cwd: alternate, command: [process.execPath, '-e', ''], output });
+  assert.equal(manifest.run.cwd, '.');
+  assert.equal((await inspectPack(output)).manifest.run.cwd, '.');
+});
+
 test('verification distinguishes reproduction from a successful check', async (t) => {
   const root = await fixture(t);
   const output = path.join(root, 'failure.repropack');

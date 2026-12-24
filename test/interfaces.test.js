@@ -1,10 +1,15 @@
-import test from 'node:test';
+import test, { before } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
+import { promisify } from 'node:util';
 import path from 'node:path';
 
 const binary = path.resolve('bin/repropack.js');
 const receipt = path.resolve('examples/output/broken-build.repropack');
+
+before(async () => {
+  await promisify(execFile)(process.execPath, [path.resolve('examples/demo.js')]);
+});
 
 function collect(child, input) {
   return new Promise((resolve, reject) => {

@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile, lstat } from 'node:fs/promises';
+import { mkdir, readFile, writeFile, lstat, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { createHash, randomUUID } from 'node:crypto';
@@ -52,7 +52,7 @@ function assertNoSecrets(entries) {
 }
 
 export async function recordPack(options) {
-  const cwd = path.resolve(options.cwd || process.cwd());
+  const cwd = await realpath(path.resolve(options.cwd || process.cwd()));
   if (!options.command?.length) throw new Error('Add a command after --, for example: repropack record -- npm test');
   if (findSecrets(options.command.join('\n')).length) throw new Error('Command arguments contain credential-like data. Use a non-secret test fixture so replay executes the same argv.');
   const repo = await repositoryInfo(cwd);
