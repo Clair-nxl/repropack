@@ -1,0 +1,21 @@
+{
+  "name": "@clair-nxl/repropack",
+  "version": "0.1.0",
+  "description": "Portable, runnable receipts for bugs and AI coding sessions",
+  "type": "module",
+  "bin": { "repropack": "bin/repropack.js" },
+  "exports": { ".": "./src/index.js" },
+  "engines": { "node": ">=20.0.0" },
+  "scripts": {
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "demo": "node examples/demo.js",
+    "check": "node --check bin/repropack.js && node --test"
+  },
+  "keywords": ["debugging", "reproduction", "ai-agents", "developer-tools", "testing", "mcp"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/Clair-nxl/repropack.git" },
+  "homepage": "https://github.com/Clair-nxl/repropack#readme",
+  "bugs": "https://github.com/Clair-nxl/repropack/issues",
+  "files": ["bin", "src", "README.md", "LICENSE", "CHANGELOG.md", "ROADMAP.md", "CONTRIBUTING.md", "docs", "examples/demo.js", "examples/README.md"]
+}
