@@ -1,5 +1,10 @@
 # ReproPack
 
+[![CI](https://github.com/Clair-nxl/repropack/actions/workflows/ci.yml/badge.svg)](https://github.com/Clair-nxl/repropack/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/%40clair-nxl%2Frepropack)](https://www.npmjs.com/package/@clair-nxl/repropack)
+[![Node.js ≥20](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![MIT license](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 **Don’t paste logs. Attach a runnable receipt.**
 
 ReproPack turns a real command, its Git state, its output, and its exit code into one `.repropack` file. A maintainer can inspect the evidence, then replay it in a clean checkout — without asking for another round of “what changed on your machine?”
