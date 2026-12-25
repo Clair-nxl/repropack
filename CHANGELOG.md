@@ -4,6 +4,8 @@
 
 - Remove automatic npm/GitHub Packages publishing and all registry authentication from CI.
 - Run syntax checks and tests directly with Node.js; distribute releases only through GitHub Releases.
+- Add a tag-triggered GitHub Release workflow that builds the source tarball with `git archive` (no npm CLI, no registry token).
+- Keep CI on Linux and Windows hosted runners only; macOS runners were cancelled before start due to capacity.
 
 ## 0.1.0 — 2026-12-24
 

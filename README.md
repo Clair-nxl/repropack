@@ -39,21 +39,23 @@ cd repropack
 node bin/repropack.js --help
 
 # 在任意有 HEAD 提交的 Git 仓库里：
-repropack record --output bug.repropack -- npm test
+node <path-to>/repropack/bin/repropack.js record --output bug.repropack -- node --test
 
 # 只检查、不执行任何东西：
-repropack inspect bug.repropack
+node <path-to>/repropack/bin/repropack.js inspect bug.repropack
 
 # 在临时干净检出里回放：
-repropack verify bug.repropack
+node <path-to>/repropack/bin/repropack.js verify bug.repropack
 ```
+
+如果已经 `cd repropack`，把 `<path-to>/repropack/bin/repropack.js` 换成 `bin/repropack.js` 即可。
 
 `REPRODUCED` means the replay produced the **same exit code and signal** as the original run. It does not mean the command passed.
 
 For CI or a fix check, additionally require a successful replay:
 
 ```bash
-repropack verify bug.repropack --require-success --json
+node bin/repropack.js verify bug.repropack --require-success --json
 ```
 
 The command exits non-zero when the result diverges or the required success condition fails. Add `--keep` to retain the replay workspace for inspection.

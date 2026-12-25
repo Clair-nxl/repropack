@@ -10,10 +10,13 @@ permissions:
 
 jobs:
   test:
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # macOS hosted runners are frequently unavailable (jobs cancelled before start),
+        # so CI blocks on Linux and Windows only.
+        os: [ubuntu-latest, windows-latest]
         node: [20, 22]
     runs-on: ${{ matrix.os }}
     steps:
