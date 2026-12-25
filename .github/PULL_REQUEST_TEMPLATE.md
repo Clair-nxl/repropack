@@ -6,7 +6,7 @@
 
 <!-- List the commands and results. Include a minimal receipt when it helps reproduce the fix. -->
 
-- [ ] `npm run check` passes
+- [ ] `node --check bin/repropack.js` and `node --test` pass
 - [ ] New behavior has a focused automated test
 - [ ] Documentation is updated for user-visible changes
 - [ ] Attachments and fixtures contain no credentials or private content
