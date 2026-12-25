@@ -1,5 +1,5 @@
 {
-  "name": "@clair-nxl/repropack",
+  "name": "repropack",
   "version": "0.1.0",
   "description": "Portable, runnable receipts for bugs and AI coding sessions",
   "type": "module",
