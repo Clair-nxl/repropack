@@ -23,11 +23,11 @@ I’m looking for maintainers willing to try it on one real bug report. The most
 ## Demo transcript
 
 ```text
-$ npm run demo
+$ node examples/demo.js
 recordedExit=9
 replayStatus=FAILED_EXPECTATION
 actualExit=9
-$ npm run check
+$ node --test
 tests 18
 pass 17
 skipped 1

@@ -29,13 +29,14 @@ A log says what you saw. A ReproPack lets someone else run it.
 
 ## Quickstart
 
-直接从 GitHub Release 安装，无需 npm 账号或令牌（本机需已安装 Node.js ≥20 和 npm）：
+项目只通过 GitHub Release 分发，不发布到 npm registry。CI 直接运行 Node.js，不调用 npm。
+
+已有 Node.js ≥20 时，可直接从源码运行，无需安装步骤：
 
 ```bash
-npm install --global https://github.com/Clair-nxl/repropack/releases/download/v0.1.0/repropack-0.1.0.tgz
-
-# 不安装，直接运行：
-npx github:Clair-nxl/repropack --help
+git clone https://github.com/Clair-nxl/repropack.git
+cd repropack
+node bin/repropack.js --help
 
 # 在任意有 HEAD 提交的 Git 仓库里：
 repropack record --output bug.repropack -- npm test
@@ -60,7 +61,7 @@ The command exits non-zero when the result diverges or the required success cond
 ## A 60-second demo
 
 ```bash
-npm run demo
+node examples/demo.js
 ```
 
 The demo creates a disposable Git repository, introduces a failing change, records it, validates the archive, and replays it in a clean checkout. Outputs stay under `examples/output/`.
@@ -147,9 +148,9 @@ console.log(report.status);
 ## Development
 
 ```bash
-npm run check
-npm run test:coverage
-npm pack --dry-run
+node --check bin/repropack.js
+node --test
+node --test --experimental-test-coverage
 ```
 
 The integration tests create disposable Git repositories and exercise real record → inspect → clean-room verify flows. No commit or push is performed in your working repository.

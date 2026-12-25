@@ -1,6 +1,6 @@
 # Demo
 
-Run `npm run demo` from the repository root.
+Run `node examples/demo.js` from the repository root.
 
 The script creates a temporary repository, records a synthetic regression (exit 9), validates the archive, and verifies that the same failure reproduces in a clean checkout.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Remove automatic npm/GitHub Packages publishing and all registry authentication from CI.
+- Run syntax checks and tests directly with Node.js; distribute releases only through GitHub Releases.
+
 ## 0.1.0 — 2026-12-24
 
 Initial public MVP.
@@ -11,6 +16,6 @@ Initial public MVP.
 - Reject supported credential patterns before execution/artifact writes, skip sensitive files and symbolic links, and validate replay paths.
 - Bound archive inspection and Deflate decompression, resolve Windows commands through `PATH`/`PATHEXT`, and cover common registry/CI credential configurations.
 - Include the self-contained demo, cross-platform CI, MIT license, contributor guide, format specification, and 30-day launch plan.
-- Ship a token-free GitHub Release tarball and GitHub Packages mirror; release automation verifies a clean registry installation before the job passes.
+- Ship a token-free GitHub Release tarball for direct download.
 
 Verification is not a security sandbox, and checksums establish archive integrity rather than authorship.

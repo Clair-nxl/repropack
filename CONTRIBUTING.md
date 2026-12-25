@@ -1,6 +1,6 @@
 # Contributing
 
-Start with a failing test or a disposable reproduction fixture. Keep the core dependency-free and run `npm run check` before proposing a change.
+Start with a failing test or a disposable reproduction fixture. Keep the core dependency-free and run `node --check bin/repropack.js` followed by `node --test` before proposing a change. CI does not use npm or contact a package registry.
 
 High-value first contributions:
 

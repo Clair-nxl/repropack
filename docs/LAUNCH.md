@@ -12,14 +12,14 @@ North Star: **Weekly Verified Receipts** — unique receipts independently repla
 
 ## Release gate
 
-- [ ] `npm run check` passes locally.
+- [ ] `node --check bin/repropack.js` and `node --test` pass locally.
 - [ ] CI passes on Windows, macOS, and Linux with Node 20 and 22.
-- [ ] `npm run demo` regenerates the expected failing receipt and verification report.
-- [ ] `npm pack --dry-run` contains no generated output or credentials.
+- [ ] `node examples/demo.js` regenerates the expected failing receipt and verification report.
+- [ ] The GitHub Release archive contains no generated output or credentials.
 - [ ] A second person or machine verifies at least one receipt.
 - [ ] Public sample patches and untracked files receive a secret review.
 - [ ] README claims match the implementation; do not claim sandboxed or hermetic replay.
-- [ ] npm package and GitHub repository metadata, topics, license, and release notes are ready.
+- [ ] GitHub repository metadata, topics, license, and release notes are ready; no npm publication is required.
 
 ## First 30 days
 
