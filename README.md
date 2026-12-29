@@ -4,6 +4,7 @@
 [![GitHub release](https://img.shields.io/github/v/release/Clair-nxl/repropack?logo=github)](https://github.com/Clair-nxl/repropack/releases/latest)
 [![Node.js ≥20](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![MIT license](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![M8ven Score](https://m8ven.ai/badge/mcp/clair-nxl-repropack-997kdj?v=85c49f5b6c3ff00f1572b95f8fa5a3ce)](https://m8ven.ai/mcp/clair-nxl-repropack-997kdj?s=readme)
 
 **Don’t paste logs. Attach a runnable receipt.**
 
